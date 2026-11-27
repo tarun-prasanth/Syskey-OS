@@ -1,0 +1,7 @@
+header:
+  version: 23
+local_conf_header:
+  test_access: |
+    USERS += "root"
+    USER_root[password] = "root"
+    USER_root[flags] = "clear-text-password"

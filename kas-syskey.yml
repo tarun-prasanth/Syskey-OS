@@ -1,0 +1,25 @@
+header:
+  version: 23
+distro: debian-trixie
+target: syskey-image
+build_system: isar-rootless
+repos:
+  syskey-os:
+    layers:
+      meta-syskey:
+  isar:
+    url: https://github.com/ilbers/isar.git
+    commit: bbb81cd0eec51f224123efedcd7cd7c9f610a7e7
+    layers:
+      meta:
+      meta-isar:
+bblayers_conf_header:
+  standard: |
+    LCONF_VERSION = "6"
+local_conf_header:
+  standard: |
+    CONF_VERSION = "1"
+  cross: |
+    ISAR_CROSS_COMPILE = "1"
+  ccache: |
+    USE_CCACHE = "1"

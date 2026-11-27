@@ -1,0 +1,32 @@
+#!/bin/bash
+
+set -Eeuo pipefail
+
+INSTALLER_VERSION="0.1"
+
+INSTALLER_DIR="/usr/lib/syskey-installer"
+
+# Installation configuration
+SYSKEY_TARGET_DISK=""
+SYSKEY_BOOT_MODE=""
+
+# Allow running directly from the source directory during development.
+if [[ -d "$(dirname "$0")/core" ]]; then
+    INSTALLER_DIR="$(cd "$(dirname "$0")" && pwd)"
+fi
+
+# Check root privileges
+if [[ "$EUID" -ne 0 ]]; then
+    echo "Syskey Installer requires root privileges."
+    echo "Run: sudo syskey-install"
+    exit 1
+fi
+
+# Load installer modules
+source "$INSTALLER_DIR/core/disk-manager.sh"
+source "$INSTALLER_DIR/core/partition-manager.sh"
+source "$INSTALLER_DIR/core/system-installer.sh"
+source "$INSTALLER_DIR/ui/cli.sh"
+
+# Start installer
+show_installer_menu

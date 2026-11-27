@@ -1,0 +1,5 @@
+header:
+  version: 23
+local_conf_header:
+  firmware: |
+    IMAGE_PREINSTALL += "firmware-linux-free firmware-linux-nonfree firmware-misc-nonfree firmware-realtek firmware-iwlwifi"

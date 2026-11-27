@@ -1,0 +1,12 @@
+# Build artifacts, downloads, sstate-cache, and generated kas configs
+build/
+
+# Upstream ISAR repository (fetched automatically by kas from kas-syskey.yml)
+isar/
+
+# Local kas shell history
+.kas_shell_history
+
+# Editor temporary files
+*.swp
+*~
